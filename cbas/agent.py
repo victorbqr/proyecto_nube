@@ -23,6 +23,7 @@ from cbas.hasher import calcular_hash_bytes
 from cbas.validation import validar_nombre
 from cbas.documents import texto_docx
 from cbas.dropbox_service import subir_version_archivo
+from cbas.telegram_service import notificar_cambio
 from cbas.database import (
     es_archivo_texto,
     registrar_nueva_version,
@@ -69,6 +70,7 @@ def confirmar_auditoria_pendiente(nombre: str):
     if datos is None:
         return None
     resultado = registrar_nueva_version(datos)
+    notificar_cambio(datos, resultado)
     registrar_hash_sincronizado(nombre, datos['content_hash'])
     del PENDIENTES_AUDITORIA[nombre]
     return resultado

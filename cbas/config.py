@@ -19,6 +19,8 @@ DROPBOX_APP_KEY = os.getenv("DROPBOX_APP_KEY", "").strip()
 DROPBOX_APP_SECRET = os.getenv("DROPBOX_APP_SECRET", "").strip()
 DROPBOX_REFRESH_TOKEN = os.getenv("DROPBOX_REFRESH_TOKEN", "").strip()
 DROPBOX_ACCESS_TOKEN = os.getenv("DROPBOX_ACCESS_TOKEN", "").strip()
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 CBAS_BACKEND_HOST = os.getenv("CBAS_BACKEND_HOST", "127.0.0.1").strip()
 CBAS_BACKEND_PORT = int(os.getenv("CBAS_BACKEND_PORT", "5050"))

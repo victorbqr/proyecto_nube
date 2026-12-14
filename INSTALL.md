@@ -118,6 +118,28 @@ El archivo `.env` quedara configurado automaticamente en la raiz de tu proyecto 
 
 ---
 
+## Notificaciones opcionales por Telegram
+
+CBAS puede enviar una notificacion cuando un cambio o una restauracion se haya sincronizado con Dropbox y registrado en la auditoria. El mensaje incluye fecha y hora UTC, operacion, archivo, departamento, version, usuario, equipo, direccion IP, tamano, revision, hash, resumen y nivel de riesgo. No envia el contenido del documento.
+
+Telegram no permite enviar mensajes a un numero telefonico directamente. La persona destinataria debe iniciar el chat con el bot y CBAS debe configurarse con el identificador de ese chat (`chat_id`):
+
+1. En Telegram, abre `@BotFather`, crea un bot con `/newbot` y guarda el token que te entrega. No lo compartas.
+2. Abre el enlace `https://t.me/<usuario_de_tu_bot>` y pulsa **Iniciar** para que el bot pueda escribirte.
+3. En el navegador, visita `https://api.telegram.org/bot<TU_TOKEN>/getUpdates` y copia el valor `message.chat.id` del mensaje que acabas de enviar al bot. No compartas el enlace ni su contenido: incluyen el token.
+4. En el archivo `.env` de la raiz del proyecto, agrega:
+
+   ```text
+   TELEGRAM_BOT_TOKEN=pega_aqui_el_token_del_bot
+   TELEGRAM_CHAT_ID=pega_aqui_el_chat_id
+   ```
+
+5. Reinicia CBAS. Si las variables quedan vacias, las notificaciones permanecen desactivadas y el respaldo continua funcionando normalmente.
+
+El numero telefonico por si solo no permite identificar el chat de Telegram. Si Telegram rechaza el mensaje o no hay conexion, CBAS registra una advertencia en la consola; el respaldo y la auditoria ya completados no se revierten.
+
+---
+
 ## 7. Iniciar el Sistema
 
 Para arrancar el servidor web y el agente de monitoreo en segundo plano simultaneamente:

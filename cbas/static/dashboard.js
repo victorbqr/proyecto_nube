@@ -48,6 +48,22 @@ function notice(message, success = false) {
   $('notice').hidden = false;
 }
 
+function setTheme(dark) {
+  const theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('#color-scheme').content = theme;
+  localStorage.setItem('cbas-theme', theme);
+
+  const toggle = $('theme-toggle');
+  const label = dark ? 'Modo claro' : 'Modo oscuro';
+  toggle.setAttribute('aria-pressed', String(dark));
+  toggle.setAttribute('aria-label', `Activar ${label.toLocaleLowerCase()}`);
+  toggle.title = `Activar ${label.toLocaleLowerCase()}`;
+  toggle.querySelector('.theme-icon-moon').hidden = dark;
+  toggle.querySelector('.theme-icon-sun').hidden = !dark;
+  toggle.querySelector('span').textContent = label;
+}
+
 async function api(url, options = {}, timeout = 45000) {
   let response;
   try {
@@ -1006,6 +1022,11 @@ $('tab-diagnostic').addEventListener('click', () => switchView('diagnostic'));
 
 $('show-content').addEventListener('click', () => changeMode('content'));
 $('show-diff').addEventListener('click', () => changeMode('diff'));
+
+$('theme-toggle').addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme !== 'dark');
+});
+setTheme(localStorage.getItem('cbas-theme') === 'dark');
 
 $('search').addEventListener('input', renderFiles);
 $('upload-dropzone').addEventListener('dragover', e => {

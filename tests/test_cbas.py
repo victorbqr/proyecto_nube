@@ -4,7 +4,7 @@ from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from cbas import agent, backend, database, dropbox_service
+from cbas import agent, backend, database, dropbox_service, telegram_service
 from cbas.hasher import calcular_content_hash_dropbox
 
 
@@ -143,6 +143,23 @@ class CbasTests(unittest.TestCase):
             agent.sincronizar_archivo_guardado(p)
             self.assertEqual(upload.call_count, 1)
             self.assertEqual(len(database.listar_versiones_de_archivo(p.name)), 1)
+
+    def test_telegram_failure_does_not_fail_registered_backup(self):
+        p = self.root / 'telegram.txt'
+        p.write_text('cambio de prueba')
+        with patch.object(agent, 'subir_version_archivo', side_effect=self.cloud_result):
+            with patch.object(telegram_service, 'TELEGRAM_BOT_TOKEN', 'test-token'):
+                with patch.object(telegram_service, 'TELEGRAM_CHAT_ID', '12345'):
+                    with patch.object(
+                        telegram_service.requests,
+                        'post',
+                        side_effect=telegram_service.requests.exceptions.Timeout,
+                    ):
+                        resultado = agent.sincronizar_archivo_guardado(p)
+
+        self.assertIsNotNone(resultado)
+        self.assertEqual(len(database.listar_versiones_de_archivo(p.name)), 1)
+        self.assertIsNotNone(agent.obtener_hash_sincronizado(p.name))
 
     def test_failed_backup_is_retried_and_deduplicated(self):
         p = self.root / 'demo.txt'

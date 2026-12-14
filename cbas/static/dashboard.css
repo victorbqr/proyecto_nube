@@ -2018,6 +2018,192 @@ dialog p{
   font-size: 14px;
 }
 
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e5eefb;
+    --muted: #9fb2cf;
+    --brand: #75b3ff;
+    --accent: #65a7ff;
+    --accent-dark: #3985df;
+    --accent-soft: #142d4b;
+    --line: #263c5a;
+    --canvas: #081321;
+    --green: #67d1a0;
+    --amber: #f0c16d;
+  }
+
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] .topbar,
+  :root[data-theme="dark"] .workspace,
+  :root[data-theme="dark"] .audit-view,
+  :root[data-theme="dark"] .diagnostic-view,
+  :root[data-theme="dark"] .diag-section-box,
+  :root[data-theme="dark"] .lab-action-item,
+  :root[data-theme="dark"] .diag-select,
+  :root[data-theme="dark"] dialog {
+    background-color: #0c192a;
+    color: var(--ink);
+  }
+
+  :root[data-theme="dark"] .files-pane,
+  :root[data-theme="dark"] .document-toolbar,
+  :root[data-theme="dark"] .analytic-card,
+  :root[data-theme="dark"] .health-kpi-card,
+  :root[data-theme="dark"] .diag-card,
+  :root[data-theme="dark"] .cert-stat-item,
+  :root[data-theme="dark"] .cert-actions {
+    background-color: #102039;
+    color: var(--ink);
+  }
+
+  :root[data-theme="dark"] .secondary,
+  :root[data-theme="dark"] .search input,
+  :root[data-theme="dark"] .upload-form select,
+  :root[data-theme="dark"] select,
+  :root[data-theme="dark"] .diag-select,
+  :root[data-theme="dark"] .dialog-field input {
+    background-color: #102039;
+    border-color: #355273;
+    color: var(--ink);
+  }
+
+  :root[data-theme="dark"] .secondary:hover,
+  :root[data-theme="dark"] .file-row:hover,
+  :root[data-theme="dark"] .version-row:hover,
+  :root[data-theme="dark"] .protect-btn:hover,
+  :root[data-theme="dark"] .milestone-btn:hover {
+    background-color: #19304e;
+    color: var(--ink);
+  }
+
+  :root[data-theme="dark"] .protect-btn,
+  :root[data-theme="dark"] .milestone-btn {
+    background-color: #172a43;
+    border-color: #355273;
+    color: #c1d7f4;
+  }
+
+  :root[data-theme="dark"] .count,
+  :root[data-theme="dark"] .type-label,
+  :root[data-theme="dark"] .diff-number,
+  :root[data-theme="dark"] th,
+  :root[data-theme="dark"] .kpi-sub code,
+  :root[data-theme="dark"] .step-badge,
+  :root[data-theme="dark"] .cert-meta-bar code {
+    background-color: #172a43;
+    color: #b7c9e2;
+  }
+
+  :root[data-theme="dark"] .version-row.selected,
+  :root[data-theme="dark"] .file-row.selected {
+    background-color: #142d4b;
+    color: #a9ceff;
+  }
+
+  :root[data-theme="dark"] .upload-dropzone {
+    border-color: #496785;
+    color: var(--muted);
+  }
+
+  :root[data-theme="dark"] .upload-dropzone:hover,
+  :root[data-theme="dark"] .upload-dropzone.drag-over {
+    border-color: var(--accent);
+    background-color: #142d4b;
+    color: #a9ceff;
+  }
+
+  :root[data-theme="dark"] .preview,
+  :root[data-theme="dark"] .diff-number,
+  :root[data-theme="dark"] .document-empty svg,
+  :root[data-theme="dark"] .search svg,
+  :root[data-theme="dark"] .document-empty h2,
+  :root[data-theme="dark"] .type-label,
+  :root[data-theme="dark"] .protect-btn,
+  :root[data-theme="dark"] .milestone-btn,
+  :root[data-theme="dark"] .file-lock-badge,
+  :root[data-theme="dark"] .cert-box,
+  :root[data-theme="dark"] .cert-header-main h3,
+  :root[data-theme="dark"] .cert-badge,
+  :root[data-theme="dark"] .cert-stat-item .stat-num,
+  :root[data-theme="dark"] .cert-table td,
+  :root[data-theme="dark"] .cert-table td.cell-filename,
+  :root[data-theme="dark"] .cert-table td.cell-ver {
+    color: var(--ink);
+  }
+
+  :root[data-theme="dark"] .file-lock-badge,
+  :root[data-theme="dark"] .protect-btn.protected {
+    border-color: #31547b;
+    background-color: #142d4b;
+    color: #a9ceff;
+  }
+
+  :root[data-theme="dark"] .milestone-btn.is-milestone {
+    border-color: #42688f;
+    background-color: #1b3859;
+    color: #bdd9ff;
+  }
+
+  :root[data-theme="dark"] .diff-line.added,
+  :root[data-theme="dark"] .badge-integro,
+  :root[data-theme="dark"] .badge-status-ok,
+  :root[data-theme="dark"] .summary-tag.tag-ok,
+  :root[data-theme="dark"] .notice.success,
+  :root[data-theme="dark"] .lab-status-box.status-restored {
+    background-color: #12362f;
+    border-color: #286450;
+    color: #91e0bc;
+  }
+
+  :root[data-theme="dark"] .diff-line.removed,
+  :root[data-theme="dark"] .badge-discrepancia,
+  :root[data-theme="dark"] .badge-status-danger,
+  :root[data-theme="dark"] .summary-tag.tag-danger,
+  :root[data-theme="dark"] .risk-banner,
+  :root[data-theme="dark"] .risk-pill.critico,
+  :root[data-theme="dark"] .lab-status-box.status-alter {
+    background-color: #3a202b;
+    border-color: #704052;
+    color: #ffabb7;
+  }
+
+  :root[data-theme="dark"] .notice,
+  :root[data-theme="dark"] .risk-pill.advertencia,
+  :root[data-theme="dark"] .milestone-badge,
+  :root[data-theme="dark"] .badge-status-warning,
+  :root[data-theme="dark"] .lab-status-box.status-loading {
+    background-color: #382f1d;
+    border-color: #66532b;
+    color: #f1d28c;
+  }
+
+  :root[data-theme="dark"] .kpi-badge-info,
+  :root[data-theme="dark"] .lab-status-box.status-info {
+    background-color: #142f4d;
+    border-color: #31577d;
+    color: #a9ceff;
+  }
+
+  :root[data-theme="dark"] .diag-health-table tr.row-alert {
+    background-color: #281d2a;
+  }
+
+  :root[data-theme="dark"] .cert-container,
+  :root[data-theme="dark"] .cert-box {
+    background-color: #0c192a;
+  }
+
+  :root[data-theme="dark"] .cert-header,
+  :root[data-theme="dark"] .cert-badge,
+  :root[data-theme="dark"] .cert-table-wrap,
+  :root[data-theme="dark"] .cert-table th,
+  :root[data-theme="dark"] .cert-table td,
+  :root[data-theme="dark"] .cert-actions {
+    border-color: var(--line);
+  }
+}
+
 @media print {
   @page {
     margin: 1.2cm 1.5cm;
